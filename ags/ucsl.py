@@ -123,7 +123,7 @@ class _inject:
             return obj
 
     def from_union(name: str, obj: str) -> str:
-        return _cover(name, "\[") + _cover(obj, ".")
+        return _cover(name, r"\[") + _cover(obj, ".")
 
 
 class _surject:
