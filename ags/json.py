@@ -28,7 +28,8 @@ class _inject:
         try:
             s = obj.decode("utf8")
         except UnicodeDecodeError:
-            return base64.b85encode(obj).decode()
+            s = base64.b85encode(obj).decode()
+            return "\n".join(s[i:i+80] for i in range(0, len(s), 80))
         else:
             return "utf8:" + s
 
@@ -76,7 +77,7 @@ class _surject:
         if ":" in obj:
             enc, s = obj.split(":")
             return s.encode(enc)
-        return base64.b85decode(obj)
+        return base64.b85decode(obj.replace("\n", ""))
 
     def to_date(obj: str) -> datetime.date:
         if type(obj) is not str:
